@@ -604,7 +604,7 @@ void snextname(char **name, char **nameend, char *whole, logical build) {
     *name = whole;
     for (*nameend = *name; **nameend != ':' && **nameend != '\0'; (*nameend)++)
       ;
-    if (**nameend == '\0') {
+    if (*nameend == '\0') {
       *nameend = *name;
       return;
     }
@@ -938,7 +938,7 @@ void Pnextname(char **name, char **nameend, char *whole, void *arg) {
 					*name = "Windows:Unknown Windows";
 				} else if (*c == '1' && (*(c + 1) == '0')) {
 					if (*(c + 2) == '.' && (*(c + 3) == '0')) {
-						*name = "Windows:Windows 10, 11 / Server 2016, 2019, 2022";
+						*name = "Windows:Windows 10+ / Windows Server 2016+";
 					} else {
 						*name = "Windows:Unknown Windows";
 					}
@@ -1087,8 +1087,6 @@ void Pnextname(char **name, char **nameend, char *whole, void *arg) {
 					*name = "Android:Android 13.0 (Tiramisu)";
 				} else if (*(c + 2) == '.' && (*(c + 3) == '0')) {
 					*name = "Android:Android 13.0 (Tiramisu)";
-				} else if (*(c + 2) == '.' && (*(c + 3) == '1')) {
-					*name = "Android:Android 13.1 (Tiramisu)";
 				} else {
 					*name = "Android:Unknown Android";
 				}
@@ -1097,8 +1095,6 @@ void Pnextname(char **name, char **nameend, char *whole, void *arg) {
 					*name = "Android:Android 14.0 (Upside Down Cake)";
 				} else if (*(c + 2) == '.' && (*(c + 3) == '0')) {
 					*name = "Android:Android 14.0 (Upside Down Cake)";
-				} else if (*(c + 2) == '.' && (*(c + 3) == '1')) {
-					*name = "Android:Android 14.1 (Upside Down Cake)";
 				} else {
 					*name = "Android:Unknown Android";
 				}
@@ -1107,28 +1103,24 @@ void Pnextname(char **name, char **nameend, char *whole, void *arg) {
 					*name = "Android:Android 15.0 (Vanilla Ice Cream)";
 				} else if (*(c + 2) == '.' && (*(c + 3) == '0')) {
 					*name = "Android:Android 15.0 (Vanilla Ice Cream)";
-				} else if (*(c + 2) == '.' && (*(c + 3) == '1')) {
-					*name = "Android:Android 15.1 (Vanilla Ice Cream)";
 				} else {
 					*name = "Android:Unknown Android";
 				}
 			} else if ((*c == '1') && (*(c + 1) == '6')) {				// Android 16
 				if (*(c + 2) == ';') {
-					*name = "Android:Android 16.0";
+					*name = "Android:Android 16.0 (Baklava)";
 				} else if (*(c + 2) == '.' && (*(c + 3) == '0')) {
-					*name = "Android:Android 16.0";
-				} else if (*(c + 2) == '.' && (*(c + 3) == '1')) {
-					*name = "Android:Android 16.1";
+					*name = "Android:Android 16.0 (Baklava)";
 				} else {
 					*name = "Android:Unknown Android";
 				}
 			} else if ((*c == '1') && (*(c + 1) == '7')) {				// Android 17
 				if (*(c + 2) == ';') {
-					*name = "Android:Android 17.0";
+					*name = "Android:Android 17.0 (Cinnamon Bun)";
 				} else if (*(c + 2) == '.' && (*(c + 3) == '0')) {
-					*name = "Android:Android 17.0";
+					*name = "Android:Android 17.0 (Cinnamon Bun)";
 				} else if (*(c + 2) == '.' && (*(c + 3) == '1')) {
-					*name = "Android:Android 17.1";
+					*name = "Android:Android 17.1 (Cinnamon Bun)";
 				} else {
 					*name = "Android:Unknown Android";
 				}
@@ -1159,6 +1151,36 @@ void Pnextname(char **name, char **nameend, char *whole, void *arg) {
 					*name = "Android:Android 20.0";
 				} else if (*(c + 2) == '.' && (*(c + 3) == '1')) {
 					*name = "Android:Android 20.1";
+				} else {
+					*name = "Android:Unknown Android";
+				}
+			} else if ((*c == '2') && (*(c + 1) == '1')) {				// Android 21
+				if (*(c + 2) == ';') {
+					*name = "Android:Android 21.0";
+				} else if (*(c + 2) == '.' && (*(c + 3) == '0')) {
+					*name = "Android:Android 21.0";
+				} else if (*(c + 2) == '.' && (*(c + 3) == '1')) {
+					*name = "Android:Android 21.1";
+				} else {
+					*name = "Android:Unknown Android";
+				}
+			} else if ((*c == '2') && (*(c + 1) == '2')) {				// Android 22
+				if (*(c + 2) == ';') {
+					*name = "Android:Android 22.0";
+				} else if (*(c + 2) == '.' && (*(c + 3) == '0')) {
+					*name = "Android:Android 22.0";
+				} else if (*(c + 2) == '.' && (*(c + 3) == '1')) {
+					*name = "Android:Android 22.1";
+				} else {
+					*name = "Android:Unknown Android";
+				}
+			} else if ((*c == '2') && (*(c + 1) == '3')) {				// Android 23
+				if (*(c + 2) == ';') {
+					*name = "Android:Android 23.0";
+				} else if (*(c + 2) == '.' && (*(c + 3) == '0')) {
+					*name = "Android:Android 23.0";
+				} else if (*(c + 2) == '.' && (*(c + 3) == '1')) {
+					*name = "Android:Android 23.1";
 				} else {
 					*name = "Android:Unknown Android";
 				}
@@ -1332,6 +1354,20 @@ void Pnextname(char **name, char **nameend, char *whole, void *arg) {
 						*name = "iOS (Apple):iPhone (iOS 24)";
 					} else if (*c == '2' && *(c + 1) == '5') {
 						*name = "iOS (Apple):iPhone (iOS 25)";
+					} else if (*c == '2' && *(c + 1) == '6') {
+						*name = "iOS (Apple):iPhone (iOS 26)";
+					} else if (*c == '2' && *(c + 1) == '7') {
+						*name = "iOS (Apple):iPhone (iOS 27)";
+					} else if (*c == '2' && *(c + 1) == '8') {
+						*name = "iOS (Apple):iPhone (iOS 28)";
+					} else if (*c == '2' && *(c + 1) == '9') {
+						*name = "iOS (Apple):iPhone (iOS 29)";
+					} else if (*c == '3' && *(c + 1) == '0') {
+						*name = "iOS (Apple):iPhone (iOS 30)";
+					} else if (*c == '3' && *(c + 1) == '1') {
+						*name = "iOS (Apple):iPhone (iOS 31)";
+					} else if (*c == '3' && *(c + 1) == '2') {
+						*name = "iOS (Apple):iPhone (iOS 32)";
 					} else {
 						*name = "iOS (Apple):iPhone Unknown";
 					}
@@ -1380,20 +1416,20 @@ void Pnextname(char **name, char **nameend, char *whole, void *arg) {
 						*name = "iOS (Apple):iPad (iOS 17)";
 					} else if (*c == '1' && *(c + 1) == '8') {
 						*name = "iOS (Apple):iPad (iOS 18)";
-					} else if (*c == '1' && *(c + 1) == '9') {
-						*name = "iOS (Apple):iPad (iOS 19)";
-					} else if (*c == '2' && *(c + 1) == '0') {
-						*name = "iOS (Apple):iPad (iOS 20)";
-					} else if (*c == '2' && *(c + 1) == '1') {
-						*name = "iOS (Apple):iPad (iOS 21)";
-					} else if (*c == '2' && *(c + 1) == '2') {
-						*name = "iOS (Apple):iPad (iOS 22)";
-					} else if (*c == '2' && *(c + 1) == '3') {
-						*name = "iOS (Apple):iPad (iOS 23)";
-					} else if (*c == '2' && *(c + 1) == '4') {
-						*name = "iOS (Apple):iPad (iOS 24)";
-					} else if (*c == '2' && *(c + 1) == '5') {
-						*name = "iOS (Apple):iPad (iOS 25)";
+					} else if (*c == '2' && *(c + 1) == '6') {
+						*name = "iOS (Apple):iPad (iOS 26)";
+					} else if (*c == '2' && *(c + 1) == '7') {
+						*name = "iOS (Apple):iPad (iOS 27)";
+					} else if (*c == '2' && *(c + 1) == '8') {
+						*name = "iOS (Apple):iPad (iOS 28)";
+					} else if (*c == '2' && *(c + 1) == '9') {
+						*name = "iOS (Apple):iPad (iOS 29)";
+					} else if (*c == '3' && *(c + 1) == '0') {
+						*name = "iOS (Apple):iPad (iOS 30)";
+					} else if (*c == '3' && *(c + 1) == '1') {
+						*name = "iOS (Apple):iPad (iOS 31)";
+					} else if (*c == '3' && *(c + 1) == '2') {
+						*name = "iOS (Apple):iPad (iOS 32)";
 					} else {
 						*name = "iOS (Apple):iPad Unknown";
 					}
@@ -1511,18 +1547,27 @@ void Pnextname(char **name, char **nameend, char *whole, void *arg) {
 				} else if (*c == '1' && *(c + 1) == '5' && (*(c + 2) == '.' || *(c + 2) == '_')) { // '15.' OR '15_'
 					c += 3;
 					*name = "Apple:macOS 15.0 (Sequoia)";
-				} else if (*c == '1' && *(c + 1) == '6' && (*(c + 2) == '.' || *(c + 2) == '_')) { // '16.' OR '16_'
+				} else if (*c == '2' && *(c + 1) == '6' && (*(c + 2) == '.' || *(c + 2) == '_')) { // '26.' OR '26_'
 					c += 3;
-					*name = "Apple:macOS 16.0";
-				} else if (*c == '1' && *(c + 1) == '7' && (*(c + 2) == '.' || *(c + 2) == '_')) { // '17.' OR '17_'
+					*name = "Apple:macOS 26.0 (Tahoe)";
+				} else if (*c == '2' && *(c + 1) == '7' && (*(c + 2) == '.' || *(c + 2) == '_')) { // '27.' OR '27_'
 					c += 3;
-					*name = "Apple:macOS 17.0";
-				} else if (*c == '1' && *(c + 1) == '8' && (*(c + 2) == '.' || *(c + 2) == '_')) { // '18.' OR '18_'
+					*name = "Apple:macOS 27.0 (Golden Gate)";
+				} else if (*c == '2' && *(c + 1) == '8' && (*(c + 2) == '.' || *(c + 2) == '_')) { // '28.' OR '28_'
 					c += 3;
-					*name = "Apple:macOS 18.0";
-				} else if (*c == '1' && *(c + 1) == '9' && (*(c + 2) == '.' || *(c + 2) == '_')) { // '19.' OR '19_'
+					*name = "Apple:macOS 28.0";
+				} else if (*c == '2' && *(c + 1) == '9' && (*(c + 2) == '.' || *(c + 2) == '_')) { // '29.' OR '29_'
 					c += 3;
-					*name = "Apple:macOS 19.0";
+					*name = "Apple:macOS 29.0";
+				} else if (*c == '3' && *(c + 1) == '0' && (*(c + 2) == '.' || *(c + 2) == '_')) { // '30.' OR '30_'
+					c += 3;
+					*name = "Apple:macOS 30.0";
+				} else if (*c == '3' && *(c + 1) == '1' && (*(c + 2) == '.' || *(c + 2) == '_')) { // '31.' OR '31_'
+					c += 3;
+					*name = "Apple:macOS 31.0";
+				} else if (*c == '3' && *(c + 1) == '2' && (*(c + 2) == '.' || *(c + 2) == '_')) { // '32.' OR '32_'
+					c += 3;
+					*name = "Apple:macOS 32.0";
 				} else {
 					*name = "Apple:macOS Unknown";
 				}

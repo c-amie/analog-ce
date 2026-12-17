@@ -16,11 +16,10 @@
 
 #ifndef ANLGHEA3_H
 #define ANLGHEA3_H
-#define PCRE2_CODE_UNIT_WIDTH 8
 
 /*** OS specific things ***/
 
-#define VNUMBER "6.0.18"    /* the version number of this program */
+#define VNUMBER "6.0.19"    /* the version number of this program */
 
 #undef VERSION /* If no OS set, compilation will fail by not knowing VERSION */
 
@@ -262,7 +261,7 @@ extern void Win32Cleanup(void);
 #include "bzip2/bzlib.h"
 #endif
 
-#include "pcre2/src/pcre2.h.generic"
+#include "pcre/pcre.h"
 
 #include "libgd/gd.h"
 #include "libgd/gdfontf.h"
@@ -473,8 +472,8 @@ typedef unsigned long IN_ADDR_T;
 #define ENGMONTHLEN (3)   /* length of longest of engmonths in globals.c */
 #define ENGSHORTDAYLEN (3)/* length of longest of engshortdays in globals.c */
 #define ITEMFNS_NUMBER ((ITEM_NUMBER) + 2) /* in inpfns[] in globals.c */
-#define ANALOGURL "https://www.c-amie.co.uk/"
-#define CAMIERSSURL "https://www.c-amie.co.uk/qlink/?id=103"
+#define ANALOGURL "https://github.com/c-amie/analog-ce/"
+#define CAMIERSSURL "https://github.com/c-amie/analog-ce/blob/master/Changelog.md"
 #define FIRST_TIME (0)
 #define LAST_TIME (ULONG_MAX)
 #define LAST_DATE ((ULONG_MAX) / 1440)
@@ -760,7 +759,7 @@ typedef struct aliasto {
 
 typedef struct alias {
   char *from;
-  pcre2_code *pattern;
+  pcre *pattern;
   AliasTo *to;
   logical isregex;
   struct alias *next;
@@ -890,7 +889,7 @@ typedef struct {
 
 typedef struct include {
   char *name;
-  pcre2_code *pattern;
+  pcre *pattern;
   unsigned long minaddr, maxaddr;
   choice type;
   struct include *next;

@@ -74,7 +74,7 @@
 #endif
 
 #ifndef LOGOURL
-#define LOGOURL "https://www.c-amie.co.uk/software/analog/"
+#define LOGOURL "https://github.com/c-amie/analog-ce/"
 /* Where the logo links to, in XHTML output. */
 #endif
 
