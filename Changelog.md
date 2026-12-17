@@ -1,7 +1,21 @@
 The list below contains a list of changes made to Analog over and above those of the original 6.0 release from the Analog web site.
 
+# 6.0.19
+17/12/2026
+
+- [Bug Fix] Fixed non-functional Referring Site Report caused by double pointer attempting to evaluate to null char in tree.c
+- Extended iOS pre-emptive version support out to iOS for iPhone 32
+- Removed iOS iPhone pre-emptive entries for non-released iOS 18-25
+- Extended iOS pre-emptive version support out to iOS for iPad out to 32
+- Removed iOS iPad pre-emptive entries for non-released iOS 18-25
+- Added macOS Tahoe and Golden Gate and extended pre-emptive version support out to macOS 32
+- Removed macOS pre-emptive entries for non-released macOS 16-25
+- Added Android Baklava and Cinnamon Bun and extended pre-emptive version support out to Android 23
+- Simplified Windows 10/11 Server 2016, 2019, 2055 Operating System label rather than add-in ever new release version as the user agent is not changing
+- Switched all URL's to point to GitHub
+
 # 6.0.18
-14/08/2024 	
+14/08/2024
 
 - Merged changes by @figueredo-tec-br to replace PCRE with PCRE2, all thanks to @figueredo-tec-br
 - Modified @figueredo-tec-br changes to minimally statically link PCRE2-10.44 on the main branch
