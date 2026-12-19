@@ -213,11 +213,14 @@ Choices langchoices[] = {{"ARMENIAN", ARMENIAN}, {"BASQUE", BASQUE},
 Choices onoffchoices[] = {{"ON", TRUE}, {"TRUE", TRUE}, {"OFF", FALSE},
   {"FALSE", FALSE}, {"", 0}};
 
+/* https://github.com/c-amie/analog-ce/issues/13 Andreas Korb fixed overflow into the heap by char *cmdend = strchr(cmd, '\0'); */
 void configchoice(void *opt, char *cmd, char *arg1, char *arg2, int rc) {
   Choices *choices;
   choice *ans = (choice *)opt;
   logical *ansl = (logical *)opt;
-  char *cmdend = strchr(cmd, '\0');
+  
+  size_t cmdlen = strlen(cmd);
+  char *cmdend = cmd + cmdlen;
   int i;
   logical done, islog = FALSE;
 
@@ -226,37 +229,37 @@ void configchoice(void *opt, char *cmd, char *arg1, char *arg2, int rc) {
     return;
   }
 
-  if (STREQ(cmdend - 6, "SORTBY"))
+  if (cmdlen >= 6 && STREQ(cmdend - 6, "SORTBY")) {
     choices = sortbychoices;
 #ifndef NOGRAPHICS
-  else if (STREQ(cmdend - 5, "CHART"))
+  } else if (cmdlen >= 5 && STREQ(cmdend - 5, "CHART")) {
     choices = chartchoices;
 #endif
-  else if (STREQ(cmd, "OUTPUT"))
+  } else if (STREQ(cmd, "OUTPUT")) {
     choices = outstylechoices;
 #ifndef NODNS
-  else if (STREQ(cmd, "DNS"))
+  } else if (STREQ(cmd, "DNS")) {
     choices = dnschoices;
 #endif
-  else if (STREQ(cmd, "LANGUAGE"))
+  } else if (STREQ(cmd, "LANGUAGE")) {
     choices = langchoices;
-  else if (STREQ(cmd, "GOTOS"))
+  } else if (STREQ(cmd, "GOTOS")) {
     choices = gotochoices;
-  else if (STREQ(cmdend - 4, "CASE")) {
+  } else if (cmdlen >= 4 && STREQ(cmdend - 4, "CASE")) {
     choices = casechoices;
     islog = TRUE;
-  }
-  else if (STREQ(cmd, "WEEKBEGINSON"))
+  } else if (STREQ(cmd, "WEEKBEGINSON")) {
     choices = daychoices;
-  else if (STREQ(cmd, "SEARCHCHARCONVERT"))
+  } else if (STREQ(cmd, "SEARCHCHARCONVERT")) {
     choices = onoffchoices;
-  else {
+  } else {
     choices = onoffchoices;
     islog = TRUE;
   }
 
-  if (rc > 1)
+  if (rc > 1) {
     longwarn(cmd, arg1, arg2, rc);
+  }
   for (i = 0, done = FALSE; !done && !IS_EMPTY_STRING(choices[i].name); i++) {
     if (strcaseeq(arg1, choices[i].name)) {
       if (islog)
@@ -269,8 +272,9 @@ void configchoice(void *opt, char *cmd, char *arg1, char *arg2, int rc) {
       done = TRUE;
     }
   }
-  if (!done)
+  if (!done) {
     badwarn(cmd, TRUE, arg1, arg2, rc);
+  }
 }
 
 #ifndef NOGRAPHICS
