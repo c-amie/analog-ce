@@ -9,6 +9,9 @@ Please note that I no longer have the ability to compile for Mac and have less a
 ## Binary / Executable Downloads
 Pre-compiled binaries are now available here in the releases tab of GitHub.
 
+## Documentation
+Please see https://c-amie.github.io/analog-ce/ for the online documentation.
+
 ## What is the difference between this and Stephen Turner’s version?
 After Dr. Turner stopped maintaining Analog, I have stepped in to provide updates to the detection algorithm. Analog CE should be considered to be a maintenance release of Analog. The binaries are newer and contain a small number of optimisations however the fundamental functionality is identical.
 
