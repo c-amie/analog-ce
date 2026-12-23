@@ -100,7 +100,7 @@ ALLCFLAGS = $(CFLAGS) $(DEFS) -D$(OS)
 ALLOBJS = $(OBJS) $(SUBDIROBJS)
 
 $(PROGRAM): $(OBJS) $(SUBDIRS) $(HEADERS) Makefile
-	$(CC) $(CFLAGS) -o $(TARGET) $(ALLOBJS) $(LIBS)
+	$(CC) $(LDFLAGS) -o $(TARGET) $(ALLOBJS) $(LIBS)
 
 # There doesn't seem to be a good way to write all these rules in a generic
 # form that works for all "make" programs
